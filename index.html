@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="pixel-heart-pixelart-png.png">
+</head>
+<body>
+    <h1>Letters for My Lovely Ella</h1>
+    <p>Click an envelope to reveal a special message.</p>
+
+    <audio id="background-music" autoplay loop>
+        <source src="Ruth B. - Dandelions (Audio).mp3" type="audio/mpeg">
+        <source src="your-song.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <div class="grid">
+        <div class="envelope" onclick="toggleMessage('sad')">
+            <h3>Open When You're Sad</h3>
+            <div class="message" id="sad">
+                <p class="message-content">Click to see a special message just for you!</p>
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+
+        <div class="envelope" onclick="toggleMessage('miss')">
+            <h3>Open When You Miss Me</h3>
+            <div class="message" id="miss">
+                <p class="message-content">Click to see a special message just for you!</p>
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+        
+        <div class="envelope" onclick="toggleMessage('motivation')">
+            <h3>Open When You Need Motivation</h3>
+            <div class="message" id="motivation">
+                <p class="message-content">Click to see a special message just for you!</p>
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+
+        <div class="envelope" onclick="toggleMessage('laugh')">
+            <h3>Open When You Need to Laugh</h3>
+            <div class="message" id="laugh">
+                <p class="message-content">Click to see a special message just for you!</p>
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+
+        <div class="envelope" onclick="toggleMessage('proud')">
+            <h3>Open When You're Proud of Yourself</h3>
+            <div class="message" id="proud">
+                <p class="message-content">Click to see a special message just for you!</p>
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+
+        <!--<div class="envelope" onclick="toggleMessage('loved')">
+            <h3>Open When You Want to Feel Loved</h3>
+            <div class="message" id="loved">
+                <p class="message-content">Click to see a special message just for you!</p>                
+                <img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Love" alt="Our love">
+            </div>
+        </div>-->
+
+        <!--<div class="envelope" onclick="toggleMessage('tired')">
+            <h3>Open When You're Tired</h3>
+            <div class="message" id="tired">
+                <p class="message-content">Click to see a special message just for you!</p>                
+                <img src="https://via.placeholder.com/300x200/ffe6f2/000?text=Relaxing+Scene" alt="Relaxing scene">
+            </div>
+        </div>-->
+
+        <!--<div class="envelope" onclick="toggleMessage('excited')">
+            <h3>Open When You're Tired of Acads</h3>
+            <div class="message" id="excited">
+                <p class="message-content">Click to see a special message just for you!</p>                
+                <img src="https://via.placeholder.com/300x200/ffb3d9/000?text=Exciting+Moment" alt="Exciting moment">
+            </div>
+        </div>-->
+
+        <div class="envelope" onclick="toggleMessage('bryle')">
+            <h3>Open When Bryle Did Something Stupid</h3>
+            <div class="message" id="bryle">
+                <p class="message-content">Click to see a special message just for you!</p>                
+                <!--<img src="https://via.placeholder.com/300x200/d63384/fff?text=Our+Anniversary" alt="Our anniversary">-->
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function getRandomMessage(messages) {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            return messages[randomIndex];
+        }
+
+
+function toggleMessage(id) {
+    const message = document.getElementById(id);
+
+    // if it's already open, close it
+    if (message.style.display === 'block') {
+        message.style.display = 'none';
+        return;
+    }
+
+    // otherwise close all others
+    const allMessages = document.querySelectorAll('.message');
+    allMessages.forEach(msg => msg.style.display = 'none');
+
+    // then open the clicked one
+    const messages = {
+        sad: [
+            "My dearest Ella, remember that even on the darkest days, my love for you shines brighter than any yellow star out there. You're my everything, and I'm here for you always.",
+            "Heyyyy love ko, it's okay to feel down sometimes. Just remember, I’m always here for you, and I love you more than words can express. Just hit me up when you want me to.",
+            "No matter what happens, my love for you is constant. You are stronger than you think, and I'm proud of you every single day. I love you so much Ella ko!",
+            "Fuck the people who made you sad. They're merely scum. Your value and worth as a person and a girlfriend is more than them. Cheer up mahal ko!",
+            "Being sad is what makes you human. It's completely valid to feel these emotions as it doesn't degrade your value any less. You're still the Ella that I know.",
+            "Sometimes, things don't go our way and that's fine! Think of it as a trial for you to overcome this. I'm always here to support you always in all ways.",
+            "I love you sooo much and whatever it is you're feeling, I want you to know I’m here to support you. We’ll get through this together."
+        ],
+        miss: [
+            "Thinking of you every moment we're apart. Your smile, your laugh, your touch—it's all I crave errtime.",
+            "I miss you more than words can describe. Can't wait until we can be together again mahal kooo. ",
+            "I’m counting the seconds until I can hold you again.",
+            "My dear Ella, each moment that passes by I crave for your touch.",
+            "I miss you too, Ella ko. We'll be together shortly. Until then, know you're in my heart."
+        ],
+        motivation: [
+            "You are stronger than you know, my love. Keep pushing forward, no matter what. Kayang kaya mo this and if you cant, rest for a while then laban ulet!",
+            "Believe in yourself as you have believed in me and as I believe in you.",
+            "This problem you're going with is only temporary. Giving up isn't the solution. You're stronger than you think you are-trust me, I've seen it with my own eyes. I know you can do this love.",
+            "Don't give up now! The hardest part is behind you. Keep going, and I’ll be right here to celebrate your success.",
+            "You've been through a lot, this isn't the right time to give up. Rest up and fight. We're all here supporting you to succeed mahal."
+        ],
+        laugh: [
+            "Tangina wala pakong maisip dito perds",
+            "Akala ko Knorr Seasoning ang magpapasarap sa kinakain ko. Yun pala, ang tunay na sarap ay nasa labi mo pala.",
+            "Betlog",
+            "Gimme them armpits boi *sniff *sniff",
+            "Sana maging bubuyog nalang ako para ikaw ang magiging honey ko >_<",
+            "Alam mo, people think Dionysus gave wine to the mortals. But he actually gave them Dio-nice-nuts."
+        ],
+        proud: [
+            "I always knew you could do it mahal ko! I never doubted you.",
+            "You are fucking Rea Michaella Tobias, ofcourse kayang kaya moyan!",
+            "I'm so proud of you, not only with what you accomplished-but also the trials you overcame while doing it!",
+            "Seeing you achieve something brings massive joy to my heart. Keep up the good work love ko!",
+            "I am so damn lucky that I got to witness your journey in achieving something. You're doing amazing love ko and I hope you know that.",
+            "You are such an incredible girlfriend and I am such a lucky guy to have someone like you in my life"
+        ],
+        bryle: [
+            "The stupid ass creator of this site probably said something stupid that hurt you. He is very much sorry for what he said and he will never do it again.",
+            "I hope you won't be too mad at him. He really cares and loves you despite everything.",
+            "I'm apologizing in behalf of the stupid ass creator of this site for phrasing his words in THAT way. The dumbass has yet to understand the effects of his own actions.",
+            "He didn't mean to hurt you. Maybe he was also in pain himself and got too overwhelmed by everything.",
+            "See, when he loves you too much, he sometimes gets a little too carefree with his words and actions. But he doesn't mean any harm by it for sure",
+            "Bryle loves so much. He's very sorry for what he did in hurting you.",
+            "Please don’t hold it against him forever. As stupid as he is, he’s learning slowly that words can wound just as much as silence.",
+            "He takes back whatever he said or did. He's too stupid to act first without thinking.",
+            "He knows he messed up, and trust me, it’s eating him alive. All he wants now is a chance to do better, speak softer, and love you right.",
+            "Don't push him away. He can be a little too intrusive but he cares for you regardless."
+        ]
+    };
+
+    const selectedMessage = getRandomMessage(messages[id]);
+    message.querySelector('.message-content').textContent = selectedMessage;
+
+    // finally open clicked message
+    message.style.display = 'block';
+}
+
+        // Set fixed lower volume on page load (no unmute needed, as it's autoplaying)
+        document.addEventListener("click", function () {
+    const audio = document.getElementById("background-music");
+    audio.volume = 0.1;
+    audio.play();
+}, { once: true });
+
+
+
+
+    </script>
+</body>
+</html>
